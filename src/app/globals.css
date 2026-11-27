@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fdf8ef;
+  --foreground: #261812;
+  --surface: #fffcf6;
+  --surface-warm: #f6ecda;
+  --maroon: #5e1216;
+  --maroon-deep: #430a0d;
+  --saffron: #d49635;
+  --saffron-light: #f2c97d;
+  --muted: #695347;
+  --border-warm: #e8d8bc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-warm: var(--surface-warm);
+  --color-maroon: var(--maroon);
+  --color-maroon-deep: var(--maroon-deep);
+  --color-saffron: var(--saffron);
+  --color-saffron-light: var(--saffron-light);
+  --color-muted: var(--muted);
+  --color-border-warm: var(--border-warm);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Subtle warm sacred parchment gradient backdrop */
+.bg-sacred-canvas {
+  background-color: #fdf8ef;
+  background-image:
+    radial-gradient(at 15% 10%, rgba(242, 201, 125, 0.28) 0px, transparent 50%),
+    radial-gradient(at 88% 18%, rgba(212, 150, 53, 0.16) 0px, transparent 45%),
+    radial-gradient(at 50% 80%, rgba(94, 18, 22, 0.04) 0px, transparent 60%);
+  /* never tile the glow — tiling left hard seams every screen-height */
+  background-repeat: no-repeat;
+}
+
+/* Subtle gold ornament divider */
+.gold-shimmer-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 150, 53, 0.4) 20%,
+    rgba(212, 150, 53, 0.95) 50%,
+    rgba(212, 150, 53, 0.4) 80%,
+    transparent 100%
+  );
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow {
+    animation: none;
+  }
+}
+
+/* Scrollable but with the scrollbar hidden (registration popup) */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
