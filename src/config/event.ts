@@ -17,15 +17,7 @@ export interface ScheduleStep {
   title: string;
   timeOrTag: string;
   description: string;
-  icon:
-    | "flame"
-    | "lotus"
-    | "users"
-    | "video"
-    | "music"
-    | "flower"
-    | "mic"
-    | "utensils";
+  icon: "users" | "music" | "mic" | "utensils";
 }
 
 export interface GallerySlot {
@@ -75,7 +67,6 @@ export const EVENT_CONFIG = {
 } as const;
 
 export const LOVE_AND_JOY_PARAGRAPHS = [
-  "Some days are more than just dates on a calendar. They become beautiful memories that stay with us forever.",
   "The birthday celebration of Sadguru Sakshi Shree is one such special occasion — a day to come together, express our gratitude, experience joy and create unforgettable moments with our loved ones.",
   "From the auspicious morning Aarti and delightful cultural performances by our school children to the joyful experience of Bhajan Clubbing, inspiring discourses, blessings and Prasad, every moment of this celebration is designed to bring us closer through love, happiness and togetherness.",
   "Come with your family and friends and be a part of this memorable celebration.",
@@ -132,38 +123,15 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
 ];
 
-// Matches the clean 8-step Programme Schedule structure paired with celebration details
+// Highlights from the program schedule
 export const PROGRAMME_SCHEDULE: ScheduleStep[] = [
   {
-    step: 1,
-    title: "Aarti",
-    timeOrTag: "9:30 AM • Morning Aarti",
-    description: "Begin the day with an auspicious and peaceful Aarti.",
-    icon: "flame",
-  },
-  {
-    step: 2,
-    title: "Shiv Vandana",
-    timeOrTag: "Sacred Invocation",
-    description:
-      "Seek divine grace with soulful Vedic chanting and devotional invocation.",
-    icon: "lotus",
-  },
-  {
     step: 3,
-    title: "Student Cultural Programme",
+    title: "Student Cultural Program",
     timeOrTag: "School Showcase",
     description:
       "Enjoy special cultural performances by the talented children of our school.",
     icon: "users",
-  },
-  {
-    step: 4,
-    title: "Har Ghar Shiksha Video",
-    timeOrTag: "Foundation Mission",
-    description:
-      "Witness inspiring stories from Science Divine Foundation's education and meditation initiatives.",
-    icon: "video",
   },
   {
     step: 5,
@@ -172,14 +140,6 @@ export const PROGRAMME_SCHEDULE: ScheduleStep[] = [
     description:
       "Celebrate the joy of devotional music and togetherness with Arjun Bhowmick and band.",
     icon: "music",
-  },
-  {
-    step: 6,
-    title: "Malyarpan",
-    timeOrTag: "Offering of Gratitude",
-    description:
-      "A heartfelt moment of floral tribute, reverence, and collective gratitude.",
-    icon: "flower",
   },
   {
     step: 7,
@@ -282,7 +242,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       "Yes! You are warmly welcome to attend the celebration with your family and friends.",
   },
   {
-    question: "What time does the programme begin?",
+    question: "What time does the program begin?",
     answer:
       "The celebration begins at 9:30 AM with the morning Aarti.",
   },
@@ -302,6 +262,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Will the complete event schedule be available?",
     answer:
-      "Yes, the detailed programme schedule will be shared with registered attendees closer to the event.",
+      "Yes, the detailed program schedule will be shared with registered attendees closer to the event.",
   },
 ];

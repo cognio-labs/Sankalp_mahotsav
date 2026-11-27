@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import heroPortrait from "../../public/images/sadguru-hero-cutout.png";
+import invitationPortrait from "../../public/images/sadguru-invitation-cutout.png";
 import scienceDivineLogo from "../../public/images/science-divine-logo.png";
 import bhajanClubbingPoster from "../../public/images/bhajan-clubbing.jpg";
 import { CountdownBadge } from "@/components/CountdownBadge";
@@ -19,7 +20,7 @@ import { SacredDivider } from "@/components/LotusOrnament";
 import { Navbar } from "@/components/Navbar";
 import { MobileRegisterBar } from "@/components/MobileRegisterBar";
 import { RegistrationModal } from "@/components/RegistrationModal";
-import { ScheduleTimeline } from "@/components/ScheduleTimeline";
+import { ProgrammeHighlights } from "@/components/ProgrammeHighlights";
 import { StageCurtain } from "@/components/StageCurtain";
 import { Toran } from "@/components/Toran";
 import {
@@ -190,7 +191,7 @@ export default function HomePage() {
                   href="#schedule"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#D49635] bg-[#FFFCF6] px-6 py-4 text-xs font-bold uppercase tracking-[0.16em] text-[#5E1216] transition-colors hover:bg-[#F6ECDA] sm:w-auto"
                 >
-                  Explore Programme
+                  Explore Program
                 </a>
               </div>
               <p className="mt-3 text-xs font-medium text-[#695347]">
@@ -347,22 +348,24 @@ export default function HomePage() {
                 <Sparkles className="h-3.5 w-3.5" />
                 Heartfelt Invitation
               </span>
-              <h2 className="mt-4 font-display text-[2.1rem] font-bold leading-[1.08] text-[#5E1216] sm:text-5xl lg:text-[3.4rem]">
+              <h2 className="mt-4 font-display text-[1.8rem] font-bold leading-[1.1] text-[#5E1216] sm:text-4xl lg:text-[2.9rem]">
                 A Celebration Filled With{" "}
                 <span className="bg-gradient-to-r from-[#B5741D] via-[#D49635] to-[#9A6213] bg-clip-text italic text-transparent">
-                  Love &amp; Joy
+                 Meditation,  Love &amp; Joy
                 </span>
               </h2>
               <div className="mx-auto mt-5 h-[3px] w-20 rounded-full bg-gradient-to-r from-[#5E1216] to-[#D49635] lg:mx-0" aria-hidden="true" />
 
-              <blockquote className="relative mx-auto mt-7 max-w-md lg:mx-0">
-                <span className="absolute -left-1 -top-7 font-display text-7xl leading-none text-[#D49635]/40 lg:-left-3" aria-hidden="true">
-                  &ldquo;
-                </span>
-                <p className="relative font-display text-[1.35rem] font-semibold italic leading-snug text-[#7A1B1F] sm:text-2xl">
-                  {LOVE_AND_JOY_PARAGRAPHS[0]}
-                </p>
-              </blockquote>
+              <div className="relative mx-auto mt-7 h-[360px] w-full max-w-[360px] sm:h-[400px] sm:max-w-[400px] lg:mx-0 lg:h-[440px] lg:max-w-[420px]">
+                <Image
+                  src={invitationPortrait}
+                  alt="Sadguru Sakshi Shree in meditation"
+                  fill
+                  sizes="(max-width: 640px) 360px, (max-width: 1024px) 400px, 420px"
+                  className="object-contain object-bottom"
+                  priority
+                />
+              </div>
             </div>
 
             {/* Right: story card */}
@@ -373,8 +376,8 @@ export default function HomePage() {
                 <span className="pointer-events-none absolute bottom-4 right-4 h-6 w-6 rounded-br-lg border-b-2 border-r-2 border-[#D49635]/60" aria-hidden="true" />
 
                 <div className="space-y-4 text-[15px] leading-relaxed text-[#4A362A] sm:text-base">
+                  <p>{LOVE_AND_JOY_PARAGRAPHS[0]}</p>
                   <p>{LOVE_AND_JOY_PARAGRAPHS[1]}</p>
-                  <p>{LOVE_AND_JOY_PARAGRAPHS[2]}</p>
                 </div>
 
                 <ul className="mt-6 flex flex-wrap gap-2">
@@ -391,7 +394,7 @@ export default function HomePage() {
 
                 <div className="mt-7 flex flex-col items-center gap-4 rounded-2xl bg-gradient-to-r from-[#5E1216] via-[#7A1B1F] to-[#5E1216] px-5 py-5 text-center sm:flex-row sm:justify-between sm:text-left">
                   <p className="font-display text-xl font-bold leading-snug text-[#FDF8EF] sm:text-[1.4rem]">
-                    {LOVE_AND_JOY_PARAGRAPHS[3]}
+                    {LOVE_AND_JOY_PARAGRAPHS[2]}
                   </p>
                   <a
                     href="#register"
@@ -427,12 +430,12 @@ export default function HomePage() {
             <div className="mx-auto max-w-2xl text-center">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#F2C97D]/40 bg-[#FDF8EF]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2C97D]">
                 <Sparkles className="h-3.5 w-3.5" />
-                Programme Flow
+                Program Flow
               </span>
               <h2 className="mt-4 font-display text-[2.1rem] font-bold leading-tight text-[#FDF8EF] sm:text-5xl lg:text-[3.4rem]">
-                Celebration{" "}
+                Program{" "}
                 <span className="bg-gradient-to-r from-[#F2C97D] via-[#FFE3A8] to-[#D49635] bg-clip-text italic text-transparent">
-                  Schedule
+                  Highlights
                 </span>
               </h2>
               <div className="mx-auto mt-4 h-[3px] w-20 rounded-full bg-gradient-to-r from-[#D49635] to-[#F2C97D]" aria-hidden="true" />
@@ -450,7 +453,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <ScheduleTimeline />
+            <ProgrammeHighlights />
           </div>
         </section>
 
@@ -595,7 +598,7 @@ export default function HomePage() {
                   spiritual wisdom and joyful moments.
                 </p>
                 <p>
-                  Whether you come for the Aarti, the cultural programme, Bhajan
+                  Whether you come for the Aarti, the cultural program, Bhajan
                   Clubbing or the blessings of Gurudev, we look forward to
                   welcoming you and your family.
                 </p>
