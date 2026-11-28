@@ -25,7 +25,7 @@ export async function sendPassEmail(input: PassEmailInput): Promise<string> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) throw new Error("RESEND_API_KEY is not configured.");
 
-  const from = "Science Divine <passes@sciencedivine.org>";
+  const from = "Science Divine <passes@science-divine.org>";
   const name = escapeHtml(input.fullName);
   const seat = escapeHtml(input.seatNumber);
   const ref = escapeHtml(input.referenceId);
