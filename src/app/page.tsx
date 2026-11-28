@@ -26,10 +26,10 @@ import { Toran } from "@/components/Toran";
 import {
   ABOUT_PILLARS,
   EVENT_CONFIG,
+  GALLERY_ITEMS,
   LOVE_AND_JOY_PARAGRAPHS,
   SITE_URL,
 } from "@/config/event";
-import { getResolvedGalleryItems } from "@/lib/gallery";
 
 const LOTUS_TILE = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g fill="none" stroke="#C8923A" stroke-opacity="0.28" stroke-width="1"><path d="M32 20c4.5 5 4.5 9 0 12c-4.5-3-4.5-7 0-12z"/><path d="M32 44c4.5-5 4.5-9 0-12c-4.5 3-4.5 7 0 12z"/><path d="M20 32c5-4.5 9-4.5 12 0c-3 4.5-7 4.5-12 0z"/><path d="M44 32c-5-4.5-9-4.5-12 0c3 4.5 7 4.5 12 0z"/></g><g fill="#C8923A" fill-opacity="0.3"><circle cx="0" cy="0" r="1.6"/><circle cx="64" cy="0" r="1.6"/><circle cx="0" cy="64" r="1.6"/><circle cx="64" cy="64" r="1.6"/></g></svg>`;
 const LOTUS_PATTERN = `url("data:image/svg+xml,${encodeURIComponent(LOTUS_TILE)}")`;
@@ -62,7 +62,6 @@ const CELEBRATION_MOMENTS = [
 ];
 
 export default function HomePage() {
-  const galleryItems = getResolvedGalleryItems();
 
   const eventJsonLd = {
     "@context": "https://schema.org",
@@ -493,7 +492,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <GallerySection items={galleryItems} />
+            <GallerySection items={GALLERY_ITEMS} />
           </div>
         </section>
 

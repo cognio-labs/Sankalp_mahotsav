@@ -20,14 +20,11 @@ export interface ScheduleStep {
   icon: "users" | "music" | "mic" | "utensils";
 }
 
-export interface GallerySlot {
+export interface GalleryItem {
   id: string;
-  baseFilename: string;
+  src: string;
   title: string;
-  category: "Bhajan Clubbing" | "Spiritual Discourses" | "Cultural & Seva";
   caption: string;
-  aspect: "wide" | "tall" | "square";
-  fallbackImage?: string;
 }
 
 export interface FaqItem {
@@ -177,61 +174,55 @@ export const ABOUT_PILLARS = [
   },
 ];
 
-export const GALLERY_SLOTS: GallerySlot[] = [
+export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "glimpse-1",
-    baseFilename: "glimpse-1",
-    title: "Live Bhajan Clubbing Atmosphere",
-    category: "Bhajan Clubbing",
+    src: "/images/gallery/glimpse-1.jpg",
+    title: "Divine Discourse",
     caption:
-      "Devotees united in rhythm, melody, and collective joy during Bhajan Clubbing.",
-    aspect: "wide",
-    fallbackImage: "/images/bhajan-clubbing.jpg",
+      "Sadguru Sakshi Shree addressing a gathering at the Living the Gita Movement.",
   },
   {
     id: "glimpse-2",
-    baseFilename: "glimpse-2",
-    title: "Divine Discourse by Sadguru Sakshi Shree",
-    category: "Spiritual Discourses",
+    src: "/images/gallery/glimpse-2.jpg",
+    title: "A Hall Full of Devotion",
     caption:
-      "Moments of stillness, wisdom, and inner awakening in Gurudev's presence.",
-    aspect: "tall",
+      "Seekers from every walk of life, gathered together in stillness and gratitude.",
   },
   {
     id: "glimpse-3",
-    baseFilename: "glimpse-3",
-    title: "Morning Aarti & Sacred Lamps",
-    category: "Cultural & Seva",
+    src: "/images/gallery/glimpse-3.jpg",
+    title: "Celebration at Sakshi Dham",
     caption:
-      "Hundreds of devotees gathering in prayer as lamps illuminate Sakshi Dham.",
-    aspect: "square",
+      "Families and friends united under festive drapes and colourful balloons.",
   },
   {
     id: "glimpse-4",
-    baseFilename: "glimpse-4",
-    title: "Har Ghar Shiksha Cultural Performances",
-    category: "Cultural & Seva",
+    src: "/images/gallery/glimpse-4.jpg",
+    title: "Blessings of Gurudev",
     caption:
-      "School children presenting inspiring music, dance, and skits with pure devotion.",
-    aspect: "square",
+      "A heartfelt moment of reverence, flowers and folded hands.",
   },
   {
     id: "glimpse-5",
-    baseFilename: "glimpse-5",
-    title: "Community Meditation & Sakshi Sadhna",
-    category: "Spiritual Discourses",
+    src: "/images/gallery/glimpse-5.jpg",
+    title: "Annapurna Sewa",
     caption:
-      "Experiencing deep inner peace and joyful witness consciousness together.",
-    aspect: "wide",
+      "Prasad shared with warmth, as one community.",
   },
   {
     id: "glimpse-6",
-    baseFilename: "glimpse-6",
-    title: "Prasad & Annapurna Sewa Gathering",
-    category: "Cultural & Seva",
+    src: "/images/gallery/glimpse-6.jpg",
+    title: "Satsang Together",
     caption:
-      "Sharing warm meals, gratitude, and heartfelt connections as one spiritual family.",
-    aspect: "square",
+      "Seated side by side, listening and reflecting in peace.",
+  },
+  {
+    id: "glimpse-7",
+    src: "/images/gallery/glimpse-7.jpg",
+    title: "Bhajan Joy",
+    caption:
+      "Hands raised and hearts open in joyful devotional music.",
   },
 ];
 
