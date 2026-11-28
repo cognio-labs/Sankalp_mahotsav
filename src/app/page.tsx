@@ -367,7 +367,6 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right: story card */}
             <div className="lg:col-span-7">
               <div className="relative rounded-[1.75rem] border border-[#D49635]/35 bg-[#FFFCF6]/85 p-6 shadow-[0_20px_50px_-20px_rgba(94,18,22,0.25)] backdrop-blur-sm sm:p-9">
                 {/* gold corner accents */}
