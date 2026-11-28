@@ -34,7 +34,7 @@ export interface FaqItem {
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://celebration.sciencedivine.org";
+  "https://mahotsav.sciencedivine.org";
 
 export const EVENT_CONFIG = {
   honoree: "Sadguru Sakshi Shree",
