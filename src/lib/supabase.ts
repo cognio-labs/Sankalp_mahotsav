@@ -99,3 +99,48 @@ export async function updateRegistration(
 ): Promise<void> {
   await request("PATCH", `?id=eq.${encodeURIComponent(id)}`, patch);
 }
+
+export interface RegistrationListRow {
+  id: string;
+  reference_id: string;
+  seat_number: string;
+  full_name: string;
+  email: string;
+  mobile: string;
+  city: string;
+  attendees: number;
+  pass_email_status: "pending" | "sent" | "failed";
+  created_at: string;
+}
+
+const LIST_COLUMNS =
+  "id,reference_id,seat_number,full_name,email,mobile,city,attendees,pass_email_status,created_at";
+
+/** All registrations, newest first. Pages through PostgREST's 1000-row cap. */
+export async function listRegistrations(): Promise<RegistrationListRow[]> {
+  const { url, key } = getConfig();
+  const pageSize = 1000;
+  const rows: RegistrationListRow[] = [];
+
+  for (let offset = 0; offset < 100_000; offset += pageSize) {
+    const res = await fetch(
+      `${url}/rest/v1/${REGISTRATIONS_TABLE}?select=${LIST_COLUMNS}&order=created_at.desc,id.desc&limit=${pageSize}&offset=${offset}`,
+      {
+        headers: { apikey: key, Authorization: `Bearer ${key}` },
+        cache: "no-store",
+        signal: AbortSignal.timeout(15_000),
+      }
+    );
+    const json = await res.json().catch(() => null);
+    if (!res.ok) {
+      throw new SupabaseError(
+        json?.message || `Supabase request failed (${res.status})`,
+        res.status,
+        json?.code
+      );
+    }
+    rows.push(...(json as RegistrationListRow[]));
+    if ((json as unknown[]).length < pageSize) break;
+  }
+  return rows;
+}
